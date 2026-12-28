@@ -1,32 +1,89 @@
-# Eiderdown
+<p align="center"><img src="docs/hero.webp" alt="Eiderdown: write in the finished page, your file stays plain text. A Markdown editor for the Mac, free and open source." width="100%"></p>
 
-A Markdown reader and editor for the Mac. You see a finished page and write directly in it. The file stays plain text, exactly as you typed it: Eiderdown never converts or reformats it.
+<p align="center"><strong>A Markdown reader and editor for the Mac that shows you the finished page and lets you write in it.</strong></p>
 
-<p align="center"><img src="docs/window.png" alt="A note in Eiderdown: the folder on the left, and a page with a highlighted box, a table, a formula, a diagram and a task list" width="100%"></p>
+<p align="center">
+The file stays plain text, exactly as you typed it.<br>
+Eiderdown never converts or reformats it, asks for no account and does no tracking.
+</p>
 
-Eiderdown is a beta. It has been tested on one Apple silicon Mac with macOS 26, and it should run on macOS 14 or later.
+<p align="center">
+  <a href="https://github.com/isoglu/Eiderdown/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/isoglu/Eiderdown?style=flat&logo=github&label=stars&color=1b5a6b"></a>
+  <a href="https://github.com/isoglu/Eiderdown/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/isoglu/Eiderdown/actions/workflows/tests.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1b5a6b"></a>
+  <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-1b5a6b?logo=apple&logoColor=white">
+  <img alt="Written in Swift with AppKit" src="https://img.shields.io/badge/Swift-AppKit-1b5a6b?logo=swift&logoColor=white">
+  <img alt="Beta version" src="https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2Fisoglu%2FEiderdown%2Fmain%2FVERSION&search=.%2B&label=beta&color=d9a93f">
+  <a href="https://isoglu.com"><img alt="By Sinan Isoglu" src="https://img.shields.io/badge/by-Sinan%20Isoglu-8aa0ad"></a>
+</p>
+
+<p align="center"><a href="#what-it-does">What it does</a> · <a href="#get-it">Get it</a> · <a href="#an-experiment-eider-files">The .eider format</a> · <a href="#make-it-yours">Make it yours</a> · <a href="#build-it">Build it</a></p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/window.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.webp">
+  <img src="docs/demo.webp" alt="A page in Eiderdown while someone writes: two equals signs on each side of a phrase turn into a highlight, a task is ticked, a new one added, and a typed formula turns into a set one" width="100%">
+</picture>
+</p>
+
+## What it does
+
+| | |
+|---|---|
+| ✍️ **Reads and writes in one place** | Click into a word and its Markdown appears. Move away and it is a page again. Tables, formulas, diagrams, code and footnotes are all drawn. |
+| 🔄 **Keeps up with other programs** | When something else changes the file, the page updates and stays where you were. You can see what changed, and keep or undo each change. |
+| 🗂️ **Works with a whole folder** | Search it, also inside PDFs. Follow links, tags and open tasks. Rename a note and the links to it are corrected. |
+| 💬 **Reviews text** | Suggest changes and leave comments. Word shows them as tracked changes. |
+| 📚 **Handles sources** | Cite from a `.bib` file and get a reference list in APA style. |
+| 📤 **Exports** | To PDF, Word and web pages, also from the command line, and shows a document as slides. |
+| 👀 **Previews in Finder** | Select a Markdown file and press Space. |
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/window-dark.png">
+  <img src="docs/window.png" alt="A note in Eiderdown: the folder on the left, and a page with a highlighted box, a table, a formula, a diagram and a task list" width="100%">
+</picture>
+</p>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/map-dark.png">
+  <img src="docs/map.png" alt="A map of 25 notes, drawn as dots with lines between the notes that link to each other" width="100%">
+</picture>
+<p><strong>A map of your notes.</strong> See how they link to each other, for one note or the whole folder.</p>
+</td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/review-dark.png">
+  <img src="docs/review.png" alt="A letter with suggested changes: deleted words in red, new ones in green, and two comments" width="100%">
+</picture>
+<p><strong>Suggestions and comments.</strong> They live in the text file itself, so they go wherever the file goes.</p>
+</td>
+</tr>
+</table>
+
+Eiderdown goes online only for pictures that a document loads from the web and, in downloaded copies, for the daily update check.
 
 ## Get it
 
 There is no download yet, so [build it yourself](#build-it); that takes one command. Downloads will be for Macs with Apple silicon only. On an Intel Mac you can build it too, but nobody has tried that yet.
 
-## What it does
-
-- **Reads and writes in one place.** Click into a word and its Markdown appears. Move away and it is a page again. Tables, formulas, diagrams, code and footnotes are all drawn.
-- **Keeps up with other programs.** When something else changes the file, the page updates and stays where you were. You can see what changed, and keep or undo each change.
-- **Works with a whole folder.** Search it, also inside PDFs. Follow links, tags and open tasks, or look at a map of how the notes link to each other. Rename a note and the links to it are corrected.
-- **Reviews text.** Suggest changes and leave comments. Word shows them as tracked changes.
-- **Handles sources.** Cite from a `.bib` file and get a reference list in APA style.
-- **Exports** to PDF, Word and web pages, also from the command line, and shows a document as slides.
-- **Previews in Finder.** Select a Markdown file and press Space.
-
-There is no account and no tracking. Eiderdown goes online only for pictures that a document loads from the web and, in downloaded copies, for the daily update check.
+> [!NOTE]
+> Eiderdown is a beta. It has been tested on one Apple silicon Mac with macOS 26, and it should run on macOS 14 or later.
 
 ## An experiment: `.eider` files
 
 Eiderdown also opens a plain text format of our own. Each paragraph can say who or which AI wrote it, where it comes from, and who has checked it. If the text changes after a check, the margin says so.
 
-<p align="center"><img src="docs/margin.png" alt="An .eider file: every paragraph has a margin that names its writer and sources and says whether it was checked, or changed since the check" width="100%"></p>
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/margin-dark.png">
+  <img src="docs/margin.png" alt="An .eider file: every paragraph has a margin that names its writer and sources and says whether it was checked, or changed since the check" width="100%">
+</picture>
+</p>
 
 Eiderdown never turns a Markdown file into this format. *Save a Copy as Markdown* goes the other way and leaves the margin out. The format can still change, so keep important work in Markdown for now. It is described in [format/SPEC.md](format/SPEC.md), with an [example](format/example.eider).
 

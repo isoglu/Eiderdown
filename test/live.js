@@ -30,12 +30,12 @@ ok('tick in a table', eider.text() === all.replace('| 3 | [ ] |', '| 3 | [x] |')
 eider.reload(all)
 eider.goto('code-and-diagrams'); await until('mermaid', () => q('.diagram svg'))
 await until('graphviz', () => { view.scrollDOM.scrollTop += 60; return qa('.diagram svg').length > 1 || qa('.diagram svg').some(s => s.querySelector('.node ellipse')) })
-eider.goto('references'); await until('reference list', () => qa('.refs p').length === 2)
+await until('reference list', () => { eider.goto('references'); return qa('.refs p').length === 2 }) // again and again: diagrams still being drawn push it away
 ok('ordinal', q('.refs').textContent.includes('(6th ed.)'))
 ok('right to left', q('[dir=rtl]'))
 
 // another note, edited in place
-eider.goto('embeds'); const edit = await until('embed', () => q('.embed .bar button'))
+const edit = await until('embed', () => { eider.goto('embeds'); return q('.embed .bar button') })
 ok('embedded text', q('.embed .static').textContent.includes('Some bold words'))
 edit.click(); await wait(100)
 const inner = q('.embed .cm-content').cmTile?.view ?? q('.embed .cm-content').cmView?.view ?? q('.embed .cm-content').cmView?.rootView?.view
@@ -140,6 +140,8 @@ ok('the preview goes away', !q('.peek'))
 Element.prototype.matches = matches
 
 // the last state is for the picture
+await load('[down](#days)\n\n' + 'x\n\n'.repeat(200) + '<a id="days"></a>**Days** end\n'); eider.goto('#days'); await wait(60)
+ok('a link reaches an anchor, and the anchor stays out of sight', q('.cm-content').textContent.includes('Days end') && !q('.cm-content').textContent.includes('<a id'), q('.cm-content').textContent.slice(-80))
 await load(all); eider.goto('text'); await wait(500)
 if (bad.length) throw new Error(`${bad.length} failed\n${bad.join('\n')}`)
 return 'pass live: every editor function'

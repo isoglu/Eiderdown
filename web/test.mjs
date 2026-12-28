@@ -4,12 +4,13 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { EditorState } from '@codemirror/state'
 import { markdownLanguage } from '@codemirror/lang-markdown'
 import { open, diff } from './src/text.js'
-import { toHTML, inlineHTML, tableCells, props, split, slug, numbers } from './src/md.js'
+import { toHTML, inlineHTML, tableCells, props, split, slug, numbers, anchors, outline } from './src/md.js'
 import { parseBib } from './src/cite.js'
 import { tableOp, makeTable, number } from './src/table.js'
 import { section, expand } from './src/embed.js'
 import { fromTabs } from './src/paste.js'
 import { dialect } from './src/syntax.js'
+import { asMarkdown } from '../format/eider.mjs'
 
 const parser = markdownLanguage.parser.configure(dialect)
 const names = s => { const out = []; parser.parse(s).iterate({ enter: n => { out.push(n.name) } }); return out }
@@ -102,6 +103,13 @@ const cut = a => { const s = section(N, a); return s && N.slice(s.from, s.to) }
 assert.deepEqual([cut('B'), cut('^q1'), cut('C'), cut('nope'), cut('').startsWith('# A')], ['## B\ntext one\nline two ^q1', 'text one\nline two ^q1', '## C\nend', null, true])
 const notes = { n: { path: '/x y/n.md', text: 'N ![i](i.png)\n\n![[loop]]' }, loop: { path: '/loop.md', text: '![[loop]]' } }
 assert.equal((await expand('a\n![[n]]\n![[gone]]\n```\n![[n]]\n```', async k => notes[k] ?? null)).replace(/\n+/g, '\n'), 'a\nN ![i](/x%20y/i.png)\n![[loop]]\n![[gone]]\n```\n![[n]]\n```')
+
+// In the Markdown copy of an .eider file every link inside the document finds its place, on the page and in the editor's list of headings.
+const copy = asMarkdown('@eider 0.1\n  title: T\n@source s  S\n@section Über uns, {bold: 2}\n  id: a\n  from: s\n{link #a: up} {link #b: down} {link #c: code}\n  id: p\n@item One\n  id: b\n@code\n  id: c\n  | x'), page = toHTML(copy)
+const hrefs = [...page.matchAll(/href="#([^"]+)"/g)].map(m => decodeURIComponent(m[1])).filter(h => !/^fn/.test(h))
+assert.deepEqual(hrefs, ['über-uns-2', 'b', 'c'])
+for (const h of hrefs) assert(page.includes(` id="${h}"`), h)
+assert.equal(anchors(outline(copy.split('\n')))[1].id, hrefs[0])
 
 if (process.argv[2]) {
   const part = +(process.argv[3] ?? 0), of = +(process.argv[4] ?? 1), seen = new Set()

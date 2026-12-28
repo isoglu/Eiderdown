@@ -164,7 +164,19 @@ export function asMarkdown(text) {
   return toMarkdown(doc)
 }
 
+/** The name Markdown gives a heading, so that links can point to it. */
+export const slug = s => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-')
+
 export function toMarkdown(doc) {
+  // Links inside the document: a section goes by its heading, any other block that is linked to gets an anchor.
+  const words = list => list.map(x => typeof x === 'string' ? x : words(x.children)).join('')
+  const linked = new Set(), names = new Map(), taken = new Map()
+  const seek = list => list.forEach(x => { if (x.target?.startsWith('#')) linked.add(x.target.slice(1)); if (x.children) seek(x.children) })
+  doc.blocks.forEach(b => { seek(b.spans); b.rows.forEach(r => r.cells?.forEach(seek)) })
+  const name = (id, s) => { const n = taken.get(s) ?? 0; taken.set(s, n + 1); names.set(id, n ? `${s}-${n}` : s) }
+  if (doc.head.title) name(null, slug(doc.head.title))
+  for (const b of doc.blocks) if (b.kind === 'section') { name(b.id, slug(words(b.spans))); linked.delete(b.id) }
+  linked.forEach(id => name(id, id))
   const cited = new Map() // "source, place" to its footnote, one per place so that page numbers survive
   const cite = f => { if (!cited.has(f.text)) { const n = [...cited.values()].filter(c => c.source === f.source).length; cited.set(f.text, { ...f, label: f.source + (n ? `-${n + 1}` : '') }) } return `[^${cited.get(f.text).label}]` }
   // Markdown and the extras Eiderdown and others read into it: maths, highlights, hidden notes, tags, emoji, suggestions, block ids
@@ -172,18 +184,19 @@ export function toMarkdown(doc) {
   const ticks = (s, least) => '`'.repeat(Math.max(least, ...(s.match(/`+/g) ?? []).map(t => t.length + 1)))
   const md = list => list.map(x => typeof x === 'string' ? esc(x) : {
     bold: () => `**${md(x.children)}**`, italic: () => `*${md(x.children)}*`, value: () => md(x.children),
-    code: () => { const c = plain(x.children), t = ticks(c, 1); return t.length > 1 ? `${t} ${c} ${t}` : t + c + t }, link: () => `[${md(x.children)}](${x.target})`,
+    code: () => { const c = plain(x.children), t = ticks(c, 1); return t.length > 1 ? `${t} ${c} ${t}` : t + c + t }, link: () => `[${md(x.children)}](${x.target.startsWith('#') ? '#' + names.get(x.target.slice(1)) : x.target})`,
   }[x.type]()).join('')
   const out = doc.blocks.map((b, i) => {
     const notes = [...new Set((b.from ?? []).map(cite))].join('')
     const t = md(b.spans), start = b.kind === 'text' ? t.replace(/^([#+-]|\d+[.)])/, m => m.length > 1 ? m.slice(0, -1) + '\\' + m.slice(-1) : '\\' + m) : t
     const fence = ticks(b.rows.map(r => r.text).join('\n'), 3)
+    const a = linked.has(b.id) ? `<a id="${names.get(b.id)}"></a>` : '', above = a && a + '\n\n'
     const row = r => `| ${r.cells.map(c => md(c).replaceAll('|', '\\|')).join(' | ')} |`
     const body = {
-      text: () => start + notes, section: () => '#'.repeat(1 + +(b.level ?? 1)) + ' ' + t + notes, quote: () => '> ' + t + notes,
-      item: () => '- ' + t + notes, step: () => '1. ' + t + notes, image: () => `![${esc(b.shows)}](${b.text})${notes}`,
-      code: () => [fence + b.text, ...b.rows.map(r => r.text), fence].join('\n'),
-      table: () => [...(t || notes ? [`**${t}**${notes}`, ''] : []), row(b.rows[0]), '|' + ' --- |'.repeat(b.rows[0].cells.length), ...b.rows.slice(1).map(row)].join('\n'),
+      text: () => a + start + notes, section: () => '#'.repeat(1 + +(b.level ?? 1)) + ' ' + t + notes, quote: () => '> ' + a + t + notes,
+      item: () => '- ' + a + t + notes, step: () => '1. ' + a + t + notes, image: () => `${above}![${esc(b.shows)}](${b.text})${notes}`,
+      code: () => above + [fence + b.text, ...b.rows.map(r => r.text), fence].join('\n'),
+      table: () => [...(t || notes ? [`${a}**${t}**${notes}`, ''] : a ? [a, ''] : []), row(b.rows[0]), '|' + ' --- |'.repeat(b.rows[0].cells.length), ...b.rows.slice(1).map(row)].join('\n'),
     }[b.kind]()
     return body + (['item', 'step'].includes(b.kind) && doc.blocks[i + 1]?.kind === b.kind ? '\n' : '\n\n')
   }).join('')

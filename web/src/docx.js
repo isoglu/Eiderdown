@@ -1,6 +1,6 @@
 // Markdown to a real Word file: heading styles, repeating table headers, native equations and footnotes.
 import * as D from 'docx'
-import { tokens, math, slug, split, headingsOf, sized, readMacros, refTitle, isImage } from './md.js'
+import { tokens, math, slug, split, headingsOf, sized, readMacros, refTitle, isImage, ANCHOR } from './md.js'
 import { references } from './cite.js'
 import { imageURL, diagram, isDiagram } from './dom.js'
 
@@ -114,6 +114,8 @@ export async function toDocx(text, dir, title, env = {}) {
       case 'task': push(new D.TextRun({ text: t.meta.done ? '☒ ' : t.meta.part ? '◪ ' : '☐ ' })); break
       case 'footnote_ref': out.push(new D.FootnoteReferenceRun(t.meta.id + 1)); break
       case 'html_inline': {
+        const id = /^<a id="([^"]+)">$/.exec(t.content)?.[1]
+        if (id) { out.push(new D.Bookmark({ id: id.slice(0, 40), children: [] })); break }
         const tag = /^<(\/?)(\w+)/.exec(t.content), key = { b: 'bold', strong: 'bold', i: 'italics', em: 'italics', sub: 'subScript', sup: 'superScript', u: 'u', s: 'strike', del: 'strike' }[tag?.[2].toLowerCase()]
         if (/^<br/i.test(t.content)) push(new D.TextRun({ break: 1 }))
         else if (key === 'u') style.underline = tag[1] ? undefined : {}
@@ -177,7 +179,8 @@ export async function toDocx(text, dir, title, env = {}) {
         case 'math_block': out.push(new D.Paragraph({ alignment: 'center', children: [omml(t.content)] })); break
         case 'hr': out.push(new D.Paragraph({ border: { bottom: { style: 'single', size: 6, color: 'C7C7CC' } }, children: [] })); break
         case 'html_block': {
-          const el = new DOMParser().parseFromString(t.content, 'text/html').body, s = el.textContent.trim()
+          const el = new DOMParser().parseFromString(t.content, 'text/html').body, s = el.textContent.trim(), id = ANCHOR.exec(t.content.trim())?.[1]
+          if (id && !s) out.push(new D.Paragraph({ keepNext: true, spacing: { after: 0 }, children: [new D.Bookmark({ id: id.slice(0, 40), children: [] })] }))
           if (s) out.push(new D.Paragraph({ children: [new D.TextRun(s.replace(/\s+/g, ' '))] }))
           break
         }

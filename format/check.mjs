@@ -61,6 +61,10 @@ assert.match(twice, /Other\[\^audit-2\]\n\nMore\[\^audit\]/); assert.match(twice
 assert(!/mara|claude/i.test(twice))
 assert.match(toMarkdown(clean(spec)), /Revenue rose by 12 %, \*\*more than planned\*\*\.\[\^audit\]/)
 
+// A link inside the document still leads somewhere in the copy: to a heading by its name, to anything else by an anchor.
+d = clean('@eider 0.1\n  title: Next\n@section Next: {code: x}\n  id: a\nGo {link #a: up}, {link #t: there}, {link #next: here}, {link #c: down}.\n  id: next\n@table\n  id: t\n  | a\n  | {link #i: b}\n@item {bold: One}\n  id: i\n@code\n  id: c\n  | x')
+assert.equal(toMarkdown(d), '# Next\n\n## Next: `x`\n\n<a id="next-1"></a>Go [up](#next-x), [there](#t), [here](#next-1), [down](#c).\n\n<a id="t"></a>\n\n| a |\n| --- |\n| [b](#i) |\n\n- <a id="i"></a>**One**\n\n<a id="c"></a>\n\n```\nx\n```\n\n')
+
 // Missing ids are added once and nothing else changes.
 const bare = '@eider 0.1\nOne\n@table T\n  | a\n  | b\n@item Two\n', full = addIds(bare)
 assert.equal(clean(full).warnings.length, 0); assert.equal(addIds(full), full)

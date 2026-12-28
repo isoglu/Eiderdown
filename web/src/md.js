@@ -6,6 +6,7 @@ import EMOJI from 'markdown-it-emoji/lib/data/full.mjs'
 import katex from 'katex'
 import 'katex/contrib/mhchem'
 import { cite, references, KEYS } from './cite.js'
+import { slug } from '../../format/eider.mjs'
 
 export const FRONT = /^---[ \t]*\r?\n(?=[^\s:#-][^\n]*:|#)[\s\S]*?\r?\n(?:---|\.\.\.)[ \t]*(?=\r?\n|$)/
 // a blank line ends the search, so a stray $$ cannot swallow the rest of the file
@@ -35,7 +36,9 @@ export const emoji = name => Object.hasOwn(EMOJI, name) ? EMOJI[name] : null
 export const sized = alt => { const m = /^(.*?)\|?(?<=^|\|)(\d{2,4})(?:x\d+)?$/.exec(alt); return m ? { alt: m[1], width: +m[2] } : { alt, width: null } }
 
 export const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
-export const slug = s => s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-')
+export { slug }
+/** An invisible place to link to. */
+export const ANCHOR = /<a id="([^"<>]+)"><\/a>/
 // \newcommand in one formula holds for the whole document. Taken out by hand: KaTeX refuses to define a name twice.
 let macros = {}
 const COMMAND = /\\(?:re|provide)?newcommand\*?\s*\{?(\\[a-zA-Z]+)\}?\s*(?:\[\d\])?\s*\{((?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*)\}/g
@@ -258,7 +261,7 @@ export const inlineHTML = (text, env = {}) => md.renderInline(text, env)
 export const blockHTML = (text, env = {}) => md.render(text, env)
 export { KEYS }
 
-const bare = s => s.replace(/!?\[\[([^\]|]*\|)?([^\]]*)\]\]/g, '$2').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]|==|(?<!\w)_|_(?!\w)/g, '').replace(BLOCK_ID, '').trim()
+const bare = s => s.replace(/\[\^[^\]\s]+\]/g, '').replace(/!?\[\[([^\]|]*\|)?([^\]]*)\]\]/g, '$2').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]|==|(?<!\w)_|_(?!\w)/g, '').replace(BLOCK_ID, '').trim()
 /** Headings from the raw lines; `skip` lines of front matter do not count. */
 export function outline(lines, skip = 0) {
   const items = []

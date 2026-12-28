@@ -14,7 +14,7 @@ import { autocompletion } from '@codemirror/autocomplete'
 import { unifiedMergeView, getChunks, goToNextChunk, goToPreviousChunk } from '@codemirror/merge'
 import { classHighlighter } from '@lezer/highlight'
 import { dialect } from './syntax.js'
-import { propsHTML, math, readMacros, toHTML, blockHTML, inlineHTML, tableCells, tokens, split, outline, anchors, numbers, tocHTML, slug, emoji, sized, isImage, refTitle, WIKI, CALLOUT, MATH_INLINE, CRITIC, TOC, BREAK, DEF, BLOCK_ID, isTerm } from './md.js'
+import { propsHTML, math, readMacros, toHTML, blockHTML, inlineHTML, tableCells, tokens, split, outline, anchors, numbers, tocHTML, slug, emoji, sized, isImage, refTitle, WIKI, CALLOUT, MATH_INLINE, CRITIC, TOC, BREAK, DEF, BLOCK_ID, isTerm, ANCHOR } from './md.js'
 import { cite, references } from './cite.js'
 import { fill, finish, diagram, isDiagram, fences, imageURL, ask, answer, post, loadBib } from './dom.js'
 import { EMBED, section, expand } from './embed.js'
@@ -528,7 +528,8 @@ function inlineDeco(view) {
           break
         }
         case 'HTMLTag': {
-          const m = /^<(\w+)>$/.exec(src())
+          const m = /^<(\w+)>$/.exec(src()), a = ANCHOR.exec(doc.sliceString(n.from, n.to + 4))
+          if (a && !touched(state, n.from, n.to + 4)) { add(hide, n.from, n.to + 4); break }
           if (m && PAIRS.has(m[1].toLowerCase())) {
             const close = `</${m[1]}>`, stop = node.parent.to, i = doc.sliceString(n.to, stop).indexOf(close)
             if (i > 0) {
@@ -897,7 +898,7 @@ window.eider = {
     if (want.startsWith('^')) return goto(lineOf(new RegExp(`\\s\\^${want.slice(1).replace(/[^\w-]/g, '')}\\s*$`)))
     if (want === 'references') return view.scrollDOM.scrollTo(0, view.scrollDOM.scrollHeight)
     const list = anchors(headings()), last = slug(want.split('#').at(-1))
-    goto((list.find(h => h.id === last) ?? list.find(h => slug(h.text) === last))?.line)
+    goto((list.find(h => h.id === last) ?? list.find(h => slug(h.text) === last))?.line ?? (last && lineOf(new RegExp(`<a id="${last}"></a>`))))
   },
   run(name) {
     const inCell = document.activeElement?.closest('td, th')

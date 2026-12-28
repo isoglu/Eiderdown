@@ -35,8 +35,8 @@ export function imageURL(src, dir) {
   const base = src.startsWith('/') ? '' : dir.split('/').map(encodeURIComponent).join('/')
   return new URL(`eiderdown://app/@${base}/${src.replace(/^\/+/, '')}`).href
 }
-// "Links", "Images" or "Forms" as a heading's anchor is harmless; DOMPurify drops them because they are also names in the DOM
-DOMPurify.addHook('uponSanitizeAttribute', (n, a) => { if (a.attrName === 'id' && /^H[1-6]$/.test(n.nodeName)) a.forceKeepAttr = true })
+// "Links", "Images" or "Forms" as an anchor is harmless; DOMPurify drops them because they are also names in the DOM
+DOMPurify.addHook('uponSanitizeAttribute', (n, a) => { if (a.attrName === 'id' && /^(H[1-6]|A)$/.test(n.nodeName)) a.forceKeepAttr = true })
 export function fill(el, html, dir) {
   el.innerHTML = DOMPurify.sanitize(html, { FORBID_TAGS: ['style', 'form'], ADD_ATTR: ['data-wiki', 'data-n'] })
   for (const img of el.querySelectorAll('img[src]')) img.src = imageURL(img.getAttribute('src'), dir)
