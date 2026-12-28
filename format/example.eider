@@ -1,0 +1,70 @@
+@eider 0.1
+  title: Should the library open on Sundays?
+  language: en
+  by: claude
+
+@person mara  Mara Lind
+@ai claude  Claude
+@source counter  Door counter, eight trial Sundays
+@source survey  Visitor survey, autumn 2026
+  link: https://example.org/survey.pdf
+@source budget  Staff budget 2027, draft
+
+@value visits = 220
+  as of: 2026-11-30
+  from: counter
+@value sunday = 1.80 EUR
+  from: budget, line 12
+@value weekday = 2.00 EUR
+  from: budget, line 9
+
+This is an invented example. The library, the people and the numbers do not exist.
+  id: intro
+  by: mara
+
+@section What the trial showed
+  id: trial
+
+On an average Sunday, {visits} people came through the door. That is fewer than on a weekday, but {bold: four in ten had never been here before}.
+  id: door
+  from: counter
+  from: survey, question 3
+  checked: mara 2026-12-28 ff7f1223
+
+A visit on a Sunday cost {sunday} in staff time, against {weekday} during the week. One desk was enough on six of the eight Sundays.
+  id: cost
+  from: budget, lines 9 to 12
+  checked: mara 2026-12-28 459d0f89
+
+@table An average day in the trial
+  id: days
+  from: counter
+  from: budget, lines 9 to 12
+  note: claude 2026-12-28 Recalculated: 396 / 220 = 1.80 and 1,120 / 560 = 2.00.
+  checked: claude 2026-12-28 ad989f9d
+  | Day | Visits | Staff cost | Cost per visit
+  | Sunday | {visits} | 396 EUR | {sunday}
+  | Weekday | 560 | 1,120 EUR | {weekday}
+
+@section What we do not know yet
+  id: open
+
+The trial ran in autumn. Nobody has counted a summer Sunday, when the beach is the competition.
+  id: summer
+  by: mara
+  suggest: claude 2026-12-28 The trial ran in autumn, so it says nothing about summer Sundays.
+
+The survey only reached people who came. It cannot tell us why others stayed at home.
+  id: reach
+  from: survey, page 2
+  note: mara 2026-12-28 Ask the schools before we print this.
+
+@section What happens next
+  id: next
+
+@step Keep the Sunday hours until the end of March.
+  id: s1
+@step Count again on four Sundays in June.
+  id: s2
+@step Decide in July, with {link #days: the same table} for both seasons.
+  id: s3

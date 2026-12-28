@@ -1,0 +1,3 @@
+# {{title}}
+
+Made on {{date}}.

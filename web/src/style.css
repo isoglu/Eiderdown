@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --text: #1d1d1f; --soft: #6e6e73; --line: #e3e3e8; --fill: #f6f6f8; --link: #0a5bd3; --hit: #ffe27a;
+  --key: #9b2393; --str: #b3261e; --num: #1c4fd0; --com: #6a737d; --fn: #326d74; --add: #1d8a4a; --cut: #c5362d;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e; --text: #e9e9ec; --soft: #98989f; --line: #38383b; --fill: #262629; --link: #6cb0ff; --hit: #6b5a12;
+    --key: #ff7ab2; --str: #ff8170; --num: #a7c5ff; --com: #8b949e; --fn: #7fd1c7; --add: #58c98a; --cut: #ff7b72;
+  }
+}
+@media print {
+  :root { --bg: #fff; --text: #1d1d1f; --soft: #5c5c61; --line: #d1d1d6; --fill: #f6f6f8; --link: #0a5bd3; --key: #9b2393; --str: #b3261e; --num: #1c4fd0; --com: #6a737d; --fn: #326d74; --add: #1d8a4a; --cut: #c5362d; color-scheme: light; }
+}
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text) }
+body, .cm-editor .cm-scroller { font: 1rem/1.62 var(--font, -apple-system, "SF Pro Text", system-ui, sans-serif); -webkit-font-smoothing: antialiased }
+.cm-editor { height: 100vh }
+.cm-editor.cm-focused { outline: none }
+/* no container-type here: WebKit then loses the scroll position on every long jump */
+.cm-scroller { overflow-x: hidden !important }
+.cm-editor .cm-content, main { width: 100%; max-width: var(--width, 46rem); margin: 0 auto; padding: 2.75rem 1.5rem 40vh; caret-color: var(--link) }
+main { padding-bottom: 4rem; overflow-wrap: break-word }
+.cm-editor .cm-line { padding: 0 }
+.cm-editor .cm-cursor { border-left: 2px solid var(--link) }
+.cm-editor .cm-selectionBackground, .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground { background: color-mix(in srgb, var(--link) 24%, transparent) }
+.cm-line.blank { line-height: 1.05 }
+
+/* headings: .hN are editor lines, hN the static page */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 650; line-height: 1.25; text-wrap: balance }
+h1, .h1 { font-size: 2rem; letter-spacing: -.022em } h2, .h2 { font-size: 1.45rem; letter-spacing: -.015em }
+h3, .h3 { font-size: 1.18rem; letter-spacing: -.008em } h4, .h4, h5, .h5 { font-size: 1rem } h6, .h6 { font-size: .9rem; color: var(--soft) }
+.cm-line.h1 { padding: .2em 0 .1em } .cm-line.h2 { padding: .85em 0 .1em } .cm-line.h3 { padding: .7em 0 .05em } .cm-line.h4, .cm-line.h5, .cm-line.h6 { padding-top: .5em }
+main > .math { margin-bottom: 1em }
+main h1 { margin: 0 0 .6em } main h2 { margin: 1.7em 0 .5em } main h3 { margin: 1.5em 0 .4em } main :is(h4, h5, h6) { margin: 1.3em 0 .3em }
+main p, main ul, main ol, main blockquote, main pre { margin: 0 0 1em }
+main li > :is(p, ul, ol) { margin-bottom: .3em }
+
+.strong, strong { font-weight: 650 } .em { font-style: italic } .strike { text-decoration: line-through; color: var(--soft) }
+.link, .wiki, a { color: var(--link); text-decoration: none; cursor: pointer } :is(.link, .wiki, a):hover { text-decoration: underline; text-underline-offset: .18em }
+.note, .footnote-ref { font-size: .72em; vertical-align: super; line-height: 0; color: var(--link); cursor: pointer }
+.dim { color: var(--soft); opacity: .75 }
+.t-sub { font-size: .75em; vertical-align: sub; line-height: 0 } .t-sup { font-size: .75em; vertical-align: super; line-height: 0 }
+.t-b, .t-strong { font-weight: 650 } .t-i, .t-em { font-style: italic } .t-u, .t-ins { text-decoration: underline } .t-s, .t-del { text-decoration: line-through } .t-small { font-size: .85em }
+.t-mark, mark { background: var(--hit); color: inherit; border-radius: 3px; padding: 0 .1em }
+kbd, .t-kbd { font: .82em var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: .08em .4em; background: var(--fill) }
+
+.code, :not(pre) > code { font: .875em var(--mono); background: var(--fill); border-radius: 5px; padding: .14em .36em }
+pre, .fence, .raw { font: .845rem/1.6 var(--mono) }
+pre { background: var(--fill); border-radius: 10px; padding: .9rem 1.1rem; overflow-x: auto; tab-size: 4 }
+.cm-line.fence { background: var(--fill); padding: 0 1.1rem; tab-size: 4 }
+.cm-line.fence.first { border-radius: 10px 10px 0 0; padding-top: .35rem } .cm-line.fence.last { border-radius: 0 0 10px 10px; padding-bottom: .35rem } .cm-line.fence.first.last { border-radius: 10px }
+.cm-line.fence.shut { line-height: .55 }
+.cm-line.raw { color: var(--soft) }
+.lang { font: 600 .7rem/1 -apple-system, sans-serif; color: var(--soft) }
+.tok-keyword, .tok-operator.tok-keyword, .tok-bool { color: var(--key) } :is(.fence, pre) .tok-string, .tok-string2 { color: var(--str) } .tok-number { color: var(--num) }
+.tok-comment { color: var(--com) } .tok-typeName, .tok-className, .tok-propertyName, .tok-definition { color: var(--fn) }
+
+.cm-line.li { padding-left: calc(var(--d) * 1.6rem); text-indent: -1.6rem } .cm-line.li.more { text-indent: 0 }
+.cm-line.li > * { text-indent: 0 }
+.i-mark { display: inline-block; width: 1.6rem; padding-right: .5rem; text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap }
+/* list bullets read too small in SF at text size */
+.i-mark:not(.i-task) { font-weight: 600 }
+.i-task { padding-right: .4rem } input[type=checkbox] { accent-color: var(--link); margin: 0; font-size: inherit; width: .9em; height: .9em }
+/* an exported web page has no script to set the half-done state */
+input.part:not(:indeterminate) { appearance: none; border: 1px solid var(--soft); border-radius: .2em; background: linear-gradient(var(--soft), var(--soft)) center / 60% 2px no-repeat }
+main ul, main ol { padding-left: 1.6rem } main li::marker { color: var(--soft) } :is(main, .static) li.task { list-style: none } :is(main, .static) li.task > input, :is(main, .static) li.task > p > input { margin-left: -1.35rem; margin-right: .35rem }
+
+.cm-line.quote { border-left: 3px solid var(--line); padding-left: 1.05rem; color: var(--soft) }
+main blockquote { border-left: 3px solid var(--line); padding-left: 1.05rem; color: var(--soft) } main blockquote > :last-child { margin-bottom: 0 }
+.callout { --c: #0a72e0; border-left-color: var(--c) !important; color: var(--text) !important; background: color-mix(in srgb, var(--c) 7%, transparent) }
+main .callout { padding: .7rem 1.05rem; border-radius: 0 8px 8px 0 }
+.cm-line.callout-title { padding-top: .5rem; color: var(--c); font-weight: 650; border-radius: 0 8px 0 0 } .cm-line.callout.end { padding-bottom: .5rem; border-radius: 0 0 8px 0 }
+.i-title, .callout-title .strong, main .callout > p:first-child > strong:first-child { color: var(--c); font-weight: 650 }
+.callout-tip, .callout-success { --c: #1d8a4a } .callout-warning, .callout-todo, .callout-question { --c: #b26a00 } .callout-caution, .callout-danger, .callout-bug, .callout-failure { --c: #d0342c } .callout-important, .callout-example { --c: #7d4fd3 }
+
+.cm-line.hr { position: relative; height: 2.4rem } .cm-line.hr::after { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--line) }
+main hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0 }
+
+/* tables grow past the text column up to the window, then scroll on their own */
+/* the editor's own wrapping rules must not reach into widgets */
+.table, .meta, .html, .math, .diagram { white-space: normal; word-break: normal; overflow-wrap: break-word }
+.table { position: relative; left: 50%; transform: translateX(-50%); width: max-content; min-width: 100%; max-width: calc(100vw - 3rem); overflow-x: auto; padding: .35rem 0 }
+.table table { border-collapse: collapse; min-width: 100%; font-size: .9rem; line-height: 1.5; font-variant-numeric: tabular-nums }
+.table table.fixed { table-layout: fixed; width: max-content }
+.table:has(.fixed) { padding: 0 }
+.table :is(th, td) { padding: .5rem .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; max-width: 30rem; overflow-wrap: break-word; cursor: text }
+.table th { font-weight: 600; border-bottom: 1.5px solid color-mix(in srgb, var(--soft) 60%, transparent) }
+.table tbody tr:hover { background: var(--fill) }
+.table [contenteditable=plaintext-only] { outline: 2px solid var(--link); outline-offset: -2px; border-radius: 4px; background: var(--bg) }
+.source { position: absolute; top: .5rem; right: .25rem; opacity: 0; font: 600 .75rem var(--mono); color: var(--soft); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .15rem .4rem }
+.table:hover .source, .source:focus-visible { opacity: 1 }
+
+.props { width: 100%; border-collapse: collapse; font-size: .82rem; line-height: 1.5 }
+.props th { width: 9.5rem; font-weight: 500; color: var(--soft); text-align: left; vertical-align: top; padding: .16rem .8rem .16rem 0; overflow-wrap: anywhere } .props td { padding: .16rem 0; overflow-wrap: anywhere }
+.front { padding: 0 0 .9rem; border-bottom: 1px solid var(--line) } .meta { padding-bottom: 1.4rem } main > .front { margin-bottom: 2rem }
+.front summary { font-size: .82rem; color: var(--soft); cursor: pointer; padding: .2rem 0 }
+.math { padding: .4rem 0; overflow-x: auto; overflow-y: hidden; text-align: center } .katex-display { margin: 0 !important }
+.diagram { padding: 1rem 0; text-align: center } .diagram svg { max-width: 100%; height: auto }
+.diagram.bad { text-align: left; white-space: pre-wrap; font: .8rem/1.5 var(--mono); color: var(--str) }
+.html { padding: .3rem 0 } .html > :first-child { margin-top: 0 } .html > :last-child { margin-bottom: 0 }
+img { max-width: 100%; height: auto; border-radius: 6px } .i-image img { vertical-align: middle }
+
+.cm-panels { background: var(--fill) !important; color: var(--text) !important; border-color: var(--line) !important }
+.cm-panel.cm-search { font: 13px -apple-system, sans-serif; padding: .5rem 1rem !important } .cm-panel.cm-search :is(input, button) { font-size: 13px }
+.cm-searchMatch { background: var(--hit) !important } .cm-searchMatch-selected { outline: 2px solid var(--link) }
+
+/* headings can fold and carry numbers; code can be copied */
+.i-fold { position: absolute; margin-left: -1.35rem; width: 1.2rem; text-align: center; cursor: pointer; opacity: 0; color: var(--soft); font: 600 .95rem/inherit -apple-system, sans-serif; text-indent: 0 }
+.i-fold::before { content: "›"; display: inline-block; transform: rotate(90deg); transition: transform .12s } .i-fold.shut::before { transform: none }
+.cm-line:hover > .i-fold, .i-fold.shut { opacity: 1 } .cm-line.li > .i-fold { margin-left: -1.1rem }
+.cm-editor .cm-foldPlaceholder { background: var(--fill); border: 1px solid var(--line); color: var(--soft); border-radius: 5px; padding: 0 .4em; margin-left: .4em; font-size: .8rem }
+[data-n]::before { content: attr(data-n); color: var(--soft); font-weight: 500; margin-right: .55em; font-variant-numeric: tabular-nums }
+.copy { position: absolute; right: .6rem; text-indent: 0; font: 500 .72rem/1.5 -apple-system, sans-serif; color: var(--soft); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .1rem .5rem; opacity: 0; cursor: pointer }
+.cm-line.fence { position: relative } .cm-line.fence.first:hover .copy, .copy:hover, .copy:focus-visible { opacity: 1 }
+
+.tag { color: var(--link); background: color-mix(in srgb, var(--link) 10%, transparent); border-radius: 5px; padding: .05em .35em; font-size: .92em } .cm-line .tag { cursor: pointer }
+.cite { color: color-mix(in srgb, var(--text) 82%, var(--link)) } .i-cite { cursor: text }
+.critic.t-ins, ins.critic { color: var(--add); text-decoration: underline; text-underline-offset: .15em } .critic.t-del, del.critic { color: var(--cut); text-decoration: line-through }
+.comment { background: color-mix(in srgb, #f0a800 20%, transparent); border-radius: 5px; padding: .1em .45em; font-size: .82em } span.i-comment::before, main .comment::before { content: "✎ "; color: var(--soft) }
+.comment-inline { font-style: italic }
+.toc { display: block; font-size: .95rem; padding: .4rem 0 1rem } .toc a { display: block; padding: .12rem 0 .12rem calc(var(--l) * 1.2rem); color: var(--text) } .toc a:hover { color: var(--link) } .toc .n { color: var(--soft); margin-right: .6em; font-variant-numeric: tabular-nums }
+.break { text-align: center; font-size: .72rem; color: var(--soft); border-top: 1px dashed var(--line); margin-top: .9rem; padding-top: .15rem }
+.cm-line.dd { padding-left: 1.6rem } .cm-line.dt { font-weight: 600 } dt { font-weight: 600; margin-top: .6em } dd { margin: 0 0 .5em 1.6rem }
+.refs { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: .6rem; white-space: normal } .refs p { padding-left: 1.6rem; text-indent: -1.6rem; margin: 0 0 .5em; font-size: .92rem } .refs h2 { margin: .6em 0 .5em }
+.part:indeterminate { accent-color: var(--soft) }
+.i-image { position: relative; display: inline-block; max-width: 100%; vertical-align: middle } .grip { position: absolute; right: 4px; bottom: 4px; width: 14px; height: 14px; border-right: 3px solid var(--link); border-bottom: 3px solid var(--link); border-radius: 0 0 5px; cursor: nwse-resize; opacity: 0 } .i-image:hover .grip { opacity: 1 }
+
+/* another note, shown in place */
+.embed { white-space: normal; border: 1px solid var(--line); border-radius: 10px; padding: .55rem 1rem .7rem; margin: .4rem 0 } .embed.missing { color: var(--soft); font-size: .9rem }
+.bar { display: flex; gap: .5rem; align-items: baseline; font-size: .8rem; margin-bottom: .3rem } .bar .wiki { flex: 1; color: var(--soft) } .bar button { font: 500 .75rem -apple-system, sans-serif; color: var(--text); background: var(--fill); border: 1px solid var(--line); border-radius: 6px; padding: .12rem .55rem } .bar .warn { color: var(--str) }
+.embed .cm-editor { height: auto; max-height: 60vh; background: var(--bg) } .embed .cm-editor .cm-content { padding: .2rem 1.4rem; max-width: none }
+.static > :first-child { margin-top: 0 } .static > :last-child { margin-bottom: 0 } .static :is(p, ul, ol, pre, blockquote, table) { margin: 0 0 .7em } .static :is(h1, h2, h3, h4) { margin: .8em 0 .35em } .static h1 { font-size: 1.45rem } .static h2 { font-size: 1.22rem }
+.static :is(ul, ol) { padding-left: 1.6rem } .static blockquote { border-left: 3px solid var(--line); padding-left: 1rem; color: var(--soft) } .static table { border-collapse: collapse; font-size: .9rem } .static :is(th, td) { padding: .35rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top }
+.peek { position: fixed; z-index: 50; width: 30rem; max-width: calc(100vw - 24px); max-height: 320px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 34px rgb(0 0 0 / .2); padding: .8rem 1.1rem; font-size: .9rem; line-height: 1.5 }
+
+.cm-editor .cm-gutters { background: var(--bg); border: 0; color: var(--soft) } .cm-editor .cm-lineNumbers .cm-gutterElement { font: .72rem/1.9rem var(--mono); min-width: 2.6rem } .cm-editor .cm-activeLineGutter { background: none }
+.cm-editor.plain .cm-content { font: .86rem/1.65 var(--mono) } .cm-editor.plain .tok-heading { font-weight: 700 } .cm-editor.plain .tok-strong { font-weight: 700 } .cm-editor.plain .tok-emphasis { font-style: italic } .cm-editor.plain .tok-link, .cm-editor.plain .tok-url { color: var(--link) } .cm-editor.plain .tok-meta { color: var(--soft) }
+
+/* what changed since an earlier version */
+.cm-editor .cm-deletedChunk { padding: .1rem .6rem; border-radius: 6px; margin: .2rem 0; background: color-mix(in srgb, #d0342c 10%, transparent) } .cm-editor.cm-merge-b .cm-changedLine, .cm-editor .cm-inlineChangedLine { background: color-mix(in srgb, #1d8a4a 9%, transparent) }
+.cm-editor.cm-merge-b .cm-changedText, .cm-editor .cm-insertedLine { background: color-mix(in srgb, #1d8a4a 26%, transparent); border-radius: 3px; text-decoration: none } .cm-editor .cm-deletedChunk .cm-deletedText, .cm-editor .cm-deletedLine del { background: color-mix(in srgb, #d0342c 26%, transparent); border-radius: 3px; text-decoration: none }
+.cm-editor .cm-chunkButtons button { font: 500 .72rem/1.5 -apple-system, sans-serif; border-radius: 6px; padding: .1rem .55rem; margin-left: .35rem; color: var(--text) !important; background: var(--bg) !important; border: 1px solid var(--line) !important } .cm-editor .cm-changeGutter { width: 4px }
+
+.cm-tooltip.cm-tooltip-autocomplete { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px rgb(0 0 0 / .18); overflow: hidden }
+.cm-tooltip.cm-tooltip-autocomplete > ul { font: .85rem/1.4 -apple-system, sans-serif; max-height: 17rem } .cm-tooltip.cm-tooltip-autocomplete > ul > li { padding: .3rem .8rem; color: var(--text) } .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] { background: var(--link); color: #fff } .cm-tooltip .cm-completionDetail { color: var(--soft); font-style: normal; margin-left: .8em; font-size: .92em } .cm-tooltip li[aria-selected] .cm-completionDetail { color: inherit; opacity: .8 }
+
+.pagebreak { break-after: page }
+@media screen { main .pagebreak { border-top: 1px dashed var(--line); margin: 1.5rem 0 } }
+
+body.slides { overflow: hidden; font-size: 1.7rem } .slides main { max-width: none; padding: 0; height: 100vh } .slides section { min-height: 100vh; padding: 5vh 8vw; display: flex; flex-direction: column; justify-content: center } .slides section[hidden] { display: none }
+.slides h1 { font-size: 3.4rem } .slides h2 { font-size: 2.6rem; margin-top: 0 } .slides h3 { font-size: 1.9rem } .slides pre { font-size: 1.15rem } .slides .table { left: 0; transform: none; max-width: 100% } .slides .table table { font-size: 1.35rem } .slides img { max-height: 70vh; width: auto; object-fit: contain; align-self: center }
+body.slides::after { content: attr(data-at); position: fixed; right: 1.4rem; bottom: 1rem; font-size: .8rem; color: var(--soft) }
+
+@media print {
+  @page { margin: 2cm }
+  html, body { height: auto } html { font-size: 10.5pt !important } body { font-size: 10.5pt; -webkit-print-color-adjust: exact }
+  main { max-width: none; padding: 0 }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid } p { orphans: 3; widows: 3 }
+  pre, .diagram, .math, img, tr, .callout { break-inside: avoid } pre { white-space: pre-wrap; overflow-wrap: anywhere }
+  thead { display: table-header-group } .toc, .refs p { break-inside: avoid }
+  .table { left: 0; transform: none; width: 100%; max-width: 100%; overflow: visible } .table table { width: 100%; font-size: 8.5pt } .table :is(th, td) { max-width: none; padding: .3rem .5rem; overflow-wrap: anywhere }
+}
+
+/* .eider files: the text, and beside each block what the file knows about it */
+.eider { --side: 17rem }
+@media (max-width: 56rem) { .eider { --side: 13rem } }
+.eider .cm-editor:not(.plain) .cm-content { max-width: calc(var(--width, 46rem) + var(--side)) }
+.cm-editor .cm-content .own { display: flow-root; padding-right: var(--side) } .eider .cm-editor:not(.plain) :is(.cm-line.raw, .meta, .mistake) { margin-right: var(--side) }
+.own > aside { float: right; clear: right; width: calc(var(--side) - 2rem); margin: .2rem calc(var(--side) * -1) .2rem 0; padding-left: .85rem; border-left: 2px solid var(--line); font: 400 .78rem/1.45 -apple-system, sans-serif; letter-spacing: 0; color: var(--soft); text-indent: 0; text-wrap: wrap; white-space: normal; overflow-wrap: break-word; cursor: pointer }
+.own > aside:empty { display: none } .own > aside p { margin: 0 0 .25rem } .own > aside .note { font-size: inherit; vertical-align: baseline; line-height: inherit; color: var(--text); cursor: inherit }
+.own > aside.person { border-color: var(--add) } .own > aside.outdated { border-color: #b26a00 } .own > aside .ok { color: var(--add) } .own > aside .old { color: light-dark(#a04400, #ffb067); font-weight: 600 }
+.own > aside button { font: 500 .75rem/1.5 -apple-system, sans-serif; color: var(--text); background: var(--fill); border: 1px solid var(--line); border-radius: 6px; padding: .1rem .55rem; margin-top: .1rem; cursor: pointer }
+.own .table { left: 0; transform: none; width: auto; max-width: 100% } .own .table caption { text-align: left; font-weight: 600; padding: .2rem 0 .4rem } .own .table .num { text-align: right } .own > :is(ul, ol, pre, p) { margin: 0 }
+.i-value { border-bottom: 1px dotted var(--soft) } .eider .meta h1 { margin: 0 0 .5rem } .eider .meta p { margin: 0 0 .5rem; font-size: .82rem; line-height: 1.5; color: var(--soft) } .eider .meta summary { font-size: .82rem; color: var(--soft); cursor: pointer }
+.mistake { color: var(--cut); font: .82rem/1.5 -apple-system, sans-serif; padding: .1rem 0 .5rem }
+@media (max-width: 40rem) { .eider { --side: 0rem } .own > aside { float: none; width: auto; margin: 0 0 .4rem } }
+
+/* the map of notes */
+body.map { overflow: hidden; user-select: none; -webkit-user-select: none } .map canvas { display: block; width: 100vw; height: 100vh }
+#scope { position: fixed; top: .8rem; left: 50%; transform: translateX(-50%); display: flex; padding: 2px; border-radius: 8px; background: var(--fill); border: 1px solid var(--line) }
+#scope button { font: 500 .8rem/1.5 -apple-system, sans-serif; border: 0; border-radius: 6px; padding: .15rem .8rem; background: none; color: var(--text) }
+#scope button[aria-pressed=true] { background: var(--link); color: var(--bg) } #scope button:disabled { color: var(--soft); opacity: .6 }
+#said { position: fixed; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 2rem); box-sizing: border-box; bottom: .6rem; margin: 0; padding: .1rem .6rem; border-radius: 6px; background: var(--bg); font-size: .8rem; color: var(--soft); pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }

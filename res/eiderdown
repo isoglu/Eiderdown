@@ -1,0 +1,12 @@
+#!/bin/bash
+# Opens files in Eiderdown, or exports them without opening a window.
+set -o pipefail
+self=$0
+while [ -L "$self" ]; do self=$(readlink "$self"); done
+app=$(cd "$(dirname "$self")/../.." && pwd)
+case "$1" in
+  export) shift; { "$app/Contents/MacOS/Eiderdown" --export "$@" 2>&1 >&3 | sed '/ApplePersistence/d' >&2; } 3>&1 ;;
+  ''|-h|--help) echo "usage: eiderdown file.md …            open files or a folder
+       eiderdown export pdf|docx|html [-o folder] file.md …" ;;
+  *) exec open -a "$app" "$@" ;;
+esac

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Should the library open on Sundays?</title>
+<style>
+:root{color-scheme:light dark;--soft:light-dark(#5c5f66,#a4a8b0);--line:light-dark(#e3e4e8,#34363c);--ok:light-dark(#1a7340,#6fcf97);--old:light-dark(#a04400,#ffb067)}
+body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:62rem;margin:3rem auto;padding:0 1.5rem;color:light-dark(#1b1c1f,#e8e9ec);background:light-dark(#fff,#1b1c1f)}
+section{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2.5rem;padding:.35rem 0}
+section>div>*{margin:.3rem 0}h1{line-height:1.2}h2,h3,h4{line-height:1.3;padding-top:1.2rem}
+aside{font-size:13px;line-height:1.45;color:var(--soft);border-left:2px solid var(--line);padding-left:.9rem}aside:empty{border:0}aside p{margin:.25rem 0}
+.person>aside{border-color:var(--ok)}.outdated>aside{border-color:var(--old)}.ok{color:var(--ok)}.old{color:var(--old);font-weight:600}.note{color:light-dark(#1b1c1f,#e8e9ec)}
+.value{border-bottom:1px dotted var(--soft)}a{color:light-dark(#0a58ca,#7ab0ff)}img{max-width:100%}pre{overflow:auto;background:var(--line);padding:.8rem;border-radius:6px}
+table{border-collapse:collapse;font-size:15px;width:100%}caption{text-align:left;font-weight:600;padding-bottom:.4rem}th,td{text-align:left;vertical-align:top;padding:.45rem .6rem .45rem 0;border-bottom:1px solid var(--line)}.num{text-align:right;padding-right:1.4rem;font-variant-numeric:tabular-nums}
+@media(max-width:44rem){section{grid-template-columns:1fr;gap:.2rem}}
+</style>
+<h1>Should the library open on Sundays?</h1>
+<p style="color:var(--soft)">9 blocks: 1 checked by a person, 1 by AI only, 1 changed since the check, 6 not checked. 4 name a source, 9 name a writer.</p>
+<section class="open" id="intro"><div><p>This is an invented example. The library, the people and the numbers do not exist.</p></div><aside><p>Written by Mara Lind</p><p class="open">Not checked</p></aside></section>
+<section class="open" id="trial"><div><h2>What the trial showed</h2></div><aside></aside></section>
+<section class="person" id="door"><div><p>On an average Sunday, <span class="value" title="visits, as of 2026-11-30, from counter">220</span> people came through the door. That is fewer than on a weekday, but <b>four in ten had never been here before</b>.</p></div><aside><p>Written by Claude</p><p>From Door counter, eight trial Sundays</p><p>From <a href="https://example.org/survey.pdf" title="Visitor survey, autumn 2026">Visitor survey, autumn 2026</a>: question 3</p><p class="ok">Checked by Mara Lind, 2026-12-28</p></aside></section>
+<section class="outdated" id="cost"><div><p>A visit on a Sunday cost <span class="value" title="sunday, from budget, line 12">1.80 EUR</span> in staff time, against <span class="value" title="weekday, from budget, line 9">2.00 EUR</span> during the week. One desk was enough on six of the eight Sundays.</p></div><aside><p>Written by Claude</p><p>From Staff budget 2027, draft: lines 9 to 12</p><p class="old">Changed since Mara Lind checked it, 2026-12-28</p></aside></section>
+<section class="ai" id="days"><div><table><caption>An average day in the trial</caption><thead><tr><th>Day</th><th class="num">Visits</th><th>Staff cost</th><th>Cost per visit</th></tr></thead><tbody><tr><td>Sunday</td><td class="num"><span class="value" title="visits, as of 2026-11-30, from counter">220</span></td><td>396 EUR</td><td><span class="value" title="sunday, from budget, line 12">1.80 EUR</span></td></tr><tr><td>Weekday</td><td class="num">560</td><td>1,120 EUR</td><td><span class="value" title="weekday, from budget, line 9">2.00 EUR</span></td></tr></tbody></table></div><aside><p>Written by Claude</p><p>From Door counter, eight trial Sundays</p><p>From Staff budget 2027, draft: lines 9 to 12</p><p>Checked by Claude, 2026-12-28</p><p class="note">Claude: Recalculated: 396 / 220 = 1.80 and 1,120 / 560 = 2.00.</p></aside></section>
+<section class="open" id="open"><div><h2>What we do not know yet</h2></div><aside></aside></section>
+<section class="open" id="summer"><div><p>The trial ran in autumn. Nobody has counted a summer Sunday, when the beach is the competition.</p></div><aside><p>Written by Mara Lind</p><p class="open">Not checked</p><p class="note">Claude suggests: The trial ran in autumn, so it says nothing about summer Sundays.</p></aside></section>
+<section class="open" id="reach"><div><p>The survey only reached people who came. It cannot tell us why others stayed at home.</p></div><aside><p>Written by Claude</p><p>From <a href="https://example.org/survey.pdf" title="Visitor survey, autumn 2026">Visitor survey, autumn 2026</a>: page 2</p><p class="open">Not checked</p><p class="note">Mara Lind: Ask the schools before we print this.</p></aside></section>
+<section class="open" id="next"><div><h2>What happens next</h2></div><aside></aside></section>
+<section class="open" id="s1"><div><ol start="1"><li>Keep the Sunday hours until the end of March.</li></ol></div><aside><p>Written by Claude</p><p class="open">Not checked</p></aside></section>
+<section class="open" id="s2"><div><ol start="2"><li>Count again on four Sundays in June.</li></ol></div><aside><p>Written by Claude</p><p class="open">Not checked</p></aside></section>
+<section class="open" id="s3"><div><ol start="3"><li>Decide in July, with <a href="#days">the same table</a> for both seasons.</li></ol></div><aside><p>Written by Claude</p><p class="open">Not checked</p></aside></section>
+</html>
