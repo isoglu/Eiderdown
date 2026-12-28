@@ -8,7 +8,7 @@ Eiderdown never converts or reformats it, asks for no account and does no tracki
 </p>
 
 <p align="center">
-  <a href="https://github.com/isoglu/Eiderdown/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/isoglu/Eiderdown?style=flat&logo=github&label=stars&color=1b5a6b"></a>
+  <a href="https://github.com/isoglu/Eiderdown"><img alt="GitHub stars" src="https://img.shields.io/github/stars/isoglu/Eiderdown?style=flat&logo=github&label=stars&color=1b5a6b"></a>
   <a href="https://github.com/isoglu/Eiderdown/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/isoglu/Eiderdown/actions/workflows/tests.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1b5a6b"></a>
   <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-1b5a6b?logo=apple&logoColor=white">
