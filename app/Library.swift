@@ -23,7 +23,7 @@ let prefs: UserDefaults = {
     return UserDefaults(suiteName: "com.isoglu.eiderdown.selftest")!
 }()
 /// The one true path: FSEvents reports /private/tmp/x for what a URL may call /tmp/x, and folders can be symlinks.
-func realPath(_ p: String) -> String { realpath(p, nil).map { defer { free($0) }; return String(cString: $0) } ?? p }
+func realPath(_ p: String) -> String { realpath(p, nil).map { s in defer { free(s) }; return String(cString: s) } ?? p }
 let pictures: Set<String> = ["png", "jpg", "jpeg", "gif", "webp", "svg", "heic", "avif", "tiff", "bmp"]
 let attachments = pictures.union(["pdf", "docx", "xlsx", "pptx", "csv", "mp3", "m4a", "wav", "mp4", "mov", "zip", "bib"])
 let noteExtensions: Set<String> = ["md", "markdown", "mdown", "mkd", "mdx", "eider"]
