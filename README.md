@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/hero.webp" alt="Eiderdown: write in the finished page, your file stays plain text. A Markdown editor for the Mac, free and open source." width="100%"></p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-night.svg"><img src="docs/hero.svg" alt="An eider duck in a nightcap sleeps under a patchwork quilt. One patch is a finished page, a packing list with check marks. The corner of the quilt folds back, and under it is the same list as plain text." width="100%"></picture>
+</p>
 
 <p align="center"><strong>A Markdown reader and editor for the Mac that shows you the finished page and lets you write in it.</strong></p>
 
@@ -29,15 +31,38 @@ Eiderdown never converts or reformats it, asks for no account and does no tracki
 
 ## What it does
 
-| | |
-|---|---|
-| ✍️ **Reads and writes in one place** | Click into a word and its Markdown appears. Move away and it is a page again. Tables, formulas, diagrams, code and footnotes are all drawn. |
-| 🔄 **Keeps up with other programs** | When something else changes the file, the page updates and stays where you were. You can see what changed, and keep or undo each change. |
-| 🗂️ **Works with a whole folder** | Search it, also inside PDFs. Follow links, tags and open tasks. Rename a note and the links to it are corrected. |
-| 💬 **Reviews text** | Suggest changes and leave comments. Word shows them as tracked changes. |
-| 📚 **Handles sources** | Cite from a `.bib` file and get a reference list in APA style. |
-| 📤 **Exports** | To PDF, Word and web pages, also from the command line, and shows a document as slides. |
-| 👀 **Previews in Finder** | Select a Markdown file and press Space. |
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/write-night.svg"><img src="docs/write.svg" alt="A click into the bold word of a sentence, and two stars appear on each side of it" width="100%"></picture>
+<h3>Reads and writes in one place</h3>
+<p>Click into a word and its Markdown appears. Move away and it is a page again. Tables, formulas, diagrams, code and footnotes are all drawn.</p>
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/changed-night.svg"><img src="docs/changed.svg" alt="A line in a page is replaced from outside, and a click on Keep accepts it" width="100%"></picture>
+<h3>Keeps up with other programs</h3>
+<p>When something else changes the file, the page updates and stays where you were. You can see what changed, and keep or undo each change.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cite-night.svg"><img src="docs/cite.svg" alt="The key of a book turns into a citation, and the book appears in the references" width="100%"></picture>
+<h3>Handles sources</h3>
+<p>Cite from a <code>.bib</code> file and get a reference list in APA style.</p>
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/export-night.svg"><img src="docs/export.svg" alt="Three papers slide out from under the quilt: PDF, Word and HTML" width="100%"></picture>
+<h3>Exports</h3>
+<p>To PDF, Word and web pages, also from the command line, and shows a document as slides.</p>
+</td>
+</tr>
+</table>
+
+And there is more under the quilt:
+
+- **It works with a whole folder.** Search it, also inside PDFs. Follow links, tags and open tasks. Rename a note and the links to it are corrected.
+- **It reviews text.** Suggest changes and leave comments. Word shows them as tracked changes.
+- **It previews in Finder.** Select a Markdown file and press Space.
 
 <p align="center">
 <picture>
@@ -136,3 +161,7 @@ Raise the number in `VERSION`, commit, and run `./release.sh`. It builds the dis
 ## License
 
 [MIT](LICENSE). The libraries inside the app keep their own licenses. Their texts are in the app, in `Contents/Resources/web/licenses.txt`.
+
+---
+
+<p align="center"><sub>The quilt, the duck and the pencil are drawn by <a href="docs/draw.py">320 lines of Python</a>, not by an image model.<br>They also sleep at night: switch GitHub to dark mode.</sub></p>
