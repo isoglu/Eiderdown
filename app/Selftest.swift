@@ -154,6 +154,8 @@ import WebKit
         try expect(lib.vault.markdownLinks && lib.vault.pictures(for: b).path == dir.appending(path: "pics").path && lib.vault.templateFiles.count == 1, "Obsidian settings")
         try await web()
         lib.open(dir.appending(path: "sub")) // links from the top of the vault, seen from a folder inside it
+        lib.changed([(c.path, false)]) // macOS may report a file before the folder is listed
+        try expect(lib.scanning, "one early file is not the whole folder")
         for _ in 0..<100 where lib.busy || lib.notes.isEmpty { try await Task.sleep(for: .milliseconds(20)) }
         try await web()
         try await ready()

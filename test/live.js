@@ -37,17 +37,18 @@ ok('right to left', q('[dir=rtl]'))
 // another note, edited in place
 const edit = await until('embed', () => { eider.goto('embeds'); return q('.embed .bar button') })
 ok('embedded text', q('.embed .static').textContent.includes('Some bold words'))
-edit.click(); await wait(100)
-const inner = q('.embed .cm-content').cmTile?.view ?? q('.embed .cm-content').cmView?.view ?? q('.embed .cm-content').cmView?.rootView?.view
+const editor = () => until('inner editor', () => { const e = q('.embed .cm-content'); return e?.cmTile?.view ?? e?.cmView?.view ?? e?.cmView?.rootView?.view })
+edit.click()
+const inner = await editor()
 if (inner) {
   inner.dispatch({ changes: { from: inner.state.doc.toString().indexOf('bold'), insert: 'very ' } })
   qa('.embed .bar button')[1].click()
   await until('embed saved', () => q('.embed .static')?.textContent.includes('Some very bold words'))
-  const back = await until('edit again', () => q('.embed .bar button')?.textContent === 'Edit' && q('.embed .bar button')); back.click(); await wait(100)
-  const again = q('.embed .cm-content').cmTile?.view ?? q('.embed .cm-content').cmView?.view ?? q('.embed .cm-content').cmView?.rootView?.view
+  const back = await until('edit again', () => q('.embed .bar button')?.textContent === 'Edit' && q('.embed .bar button')); back.click()
+  const again = await editor()
   again.dispatch({ changes: { from: again.state.doc.toString().indexOf('very '), to: again.state.doc.toString().indexOf('very ') + 5 } })
   qa('.embed .bar button')[1].click(); await wait(300)
-} else bad.push('no inner editor')
+}
 ok('the outer text is untouched', eider.text() === all)
 
 // text commands

@@ -57,6 +57,7 @@ final class Library {
         (reading, stale, moved) = (nil, [], [])
         files = []; notes = [:]; byName = [:]; byAlias = [:]; others = [:]
         vault = Vault(root)
+        scanning = root != nil
         rescan()
         watch()
     }
@@ -108,7 +109,7 @@ final class Library {
         let paths = Set(docs.filter { d in root.map { !(d + "/").hasPrefix($0.path + "/") } ?? true } + [root?.path].compactMap { $0 })
         if watcher?.paths != paths { watcher = paths.isEmpty ? nil : Watcher(paths) { [weak self] in self?.changed($0) } }
     }
-    private func changed(_ events: [(path: String, dir: Bool)]) {
+    func changed(_ events: [(path: String, dir: Bool)]) {
         let touched = Set(events.map(\.path))
         for case let d as Document in NSDocumentController.shared.documents where d.fileURL.map({ touched.contains(realPath($0.path)) }) == true { d.diskChanged() }
         for d in NSDocumentController.shared.documents { (d as? Document)?.editor?.changed(touched) }
@@ -151,7 +152,7 @@ final class Library {
                 var some = moved
                 moved = []
                 some = some.filter { d in !some.contains { $0 != d && ($0.isEmpty || d.hasPrefix($0 + "/")) } }
-                scanning = files.isEmpty
+                if files.isEmpty { scanning = true }
                 let whole = some.contains(""), before = files, found = await Self.list(root, some)
                 let (new, gone, pictures) = await Task.detached { [some] in
                     let old = whole ? before : before.filter { f in some.contains { f.rel.hasPrefix($0 + "/") } }
