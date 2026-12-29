@@ -321,10 +321,10 @@ import WebKit
         while Library.shared.notes.isEmpty { try await Task.sleep(for: .milliseconds(20)) }
         (NSDocumentController.shared as! Documents).show(md)
         while (NSDocumentController.shared.documents.first as? Document)?.editor == nil { try await Task.sleep(for: .milliseconds(50)) }
-        let ed = (NSDocumentController.shared.documents.first as! Document).editor!
+        let doc = NSDocumentController.shared.documents.first as! Document, ed = doc.editor!
         ed.window!.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
         ed.window!.setFrame(NSRect(x: -4000, y: 0, width: 1240, height: 1300), display: true)
-        try await Task.sleep(for: .milliseconds(700))
+        while try await ed.text() != doc.text { try await Task.sleep(for: .milliseconds(50)) } // or the page would load it over the test's own texts
         let r = try await ed.page.call(try String(contentsOf: js, encoding: .utf8), ["DIR": md.deletingLastPathComponent().path])
         if let r { print(JSONSerialization.isValidJSONObject(r) ? String(decoding: try JSONSerialization.data(withJSONObject: r, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]), as: UTF8.self) : r) }
         try await Task.sleep(for: .milliseconds(400))

@@ -1,7 +1,7 @@
 // Runs inside the real editor page, on test/notes/All.md: ./build.sh starts it. Every line is one function a user can reach.
 const wait = (ms = 30) => new Promise(r => setTimeout(r, ms)), bad = [], all = eider.text()
 const ok = (what, yes, seen = '') => { if (!yes) bad.push(`${what} ${JSON.stringify(seen)?.slice(0, 300)}`) }
-const until = async (what, f) => { for (let i = 0; i < 60; i++) { const v = f(); if (v) return v; await wait(50) } bad.push(`never: ${what}`) }
+const until = async (what, f) => { for (let i = 0; i < 200; i++) { const v = f(); if (v) return v; await wait(50) } bad.push(`never: ${what}`) }
 const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)]
 /** A short text, a selection ("a|b" is the cursor, "a[b]c" a selection), a command, the text after it. */
 const load = async (t, line) => { eider.load({ text: t, dir: DIR, line }); await wait() }
@@ -19,7 +19,7 @@ view.scrollDOM.scrollTop = 0; await wait(300)
 ok('table of contents', qa('.toc a').length === 5, qa('.toc a').map(a => a.textContent))
 ok('highlight', q('.t-mark')?.textContent === 'a highlight')
 ok('emoji', q('.i-emoji')?.textContent === '🚀')
-ok('citation', qa('.i-cite').map(e => e.textContent).join('|') === '(Eisenhardt, 1989, p. 534; Yin, 2018)|Yin (2018)', qa('.i-cite').map(e => e.textContent))
+await until('citation', () => qa('.i-cite').map(e => e.textContent).join('|') === '(Eisenhardt, 1989, p. 534; Yin, 2018)|Yin (2018)') // the app has to deliver the sources first
 ok('comment', q('.i-comment')?.textContent === 'Is this right?', q('.i-comment')?.textContent)
 ok('definition', q('.dt')?.textContent === 'Term' && qa('.dd').length === 2)
 ok('half done', qa('.i-task input').map(i => i.indeterminate).join() === 'false,true,false')
@@ -87,13 +87,12 @@ eider.run('foldAll'); await wait(); ok('fold', q('.cm-foldPlaceholder') && !view
 eider.goto('b'); await wait(60); ok('a folded heading can be reached', view.dom.textContent.includes('B'))
 eider.run('unfoldAll'); await wait(); ok('unfold', !q('.cm-foldPlaceholder'))
 const LOOK = { font: '', size: 16, width: 46, css: 0, plugins: [], vim: false, lines: false, number: false }
-await eider.settings({ ...LOOK, number: true, lines: true }); await wait(350)
-ok('numbered headings', qa('[data-n]').map(e => e.dataset.n).join() === '1', qa('[data-n]').map(e => e.dataset.n))
+await eider.settings({ ...LOOK, number: true, lines: true })
+await until('numbered headings', () => qa('[data-n]').map(e => e.dataset.n).join() === '1')
 ok('line numbers', q('.cm-lineNumbers'))
 await eider.settings({ ...LOOK, vim: true }); await wait(50); view.focus()
 ok('vim', q('.cm-vim-panel, .cm-fat-cursor, .cm-vimMode'), view.dom.className)
-await eider.settings(LOOK); await wait(350)
-ok('settings back', !q('[data-n]') && !q('.cm-lineNumbers'))
+await eider.settings(LOOK); await until('settings back', () => !q('[data-n]') && !q('.cm-lineNumbers'))
 eider.set('source', true); await wait(); ok('source', view.dom.textContent.includes('## B')); eider.set('source', false); await wait()
 eider.set('lock', true); await wait(); ok('reading only', view.contentDOM.contentEditable === 'false'); eider.set('lock', false); await wait()
 ok('compare', eider.compare(eider.text().replace('text', 'old words').replace('- a\n', '')) === 2)
